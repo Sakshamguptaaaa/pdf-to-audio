@@ -1,76 +1,61 @@
-# PDF Reader
+# 🎧 AI Audiobook Generator
 
-PDF Reader is a Python application that allows users to view PDF files and read their content aloud. The application leverages Tkinter for the graphical user interface, PyMuPDF for PDF handling, and the `pyttsx3` library for enhanced text-to-speech synthesis.
+A modern, full-stack web application that instantly transforms any PDF document into a professional, studio-mixed audiobook. It uses state-of-the-art Neural AI voices, automatically detects logical chapters using Google Gemini, and elegantly mixes the generated speech with ambient background music.
 
-## Features
+## ✨ Features
+* **Smart Chapter Detection:** Leverages Google's Gemini LLM to semantically analyze your PDF and identify logical chapter breaks.
+* **Ultra-Realistic Voices:** Synthesizes audio using Microsoft Edge's Neural TTS (`edge-tts`) for incredibly natural, human-sounding narration.
+* **Studio Mixing Pipeline:** Automatically generates a royalty-free ambient track, loops it to fit the narration, and mixes the audio with dynamic volume ducking using `pydub`.
+* **Gorgeous UI:** A React-based frontend built with Vite, styled with Tailwind CSS, and featuring beautifully animated Shadcn UI components in a modern glassmorphism aesthetic.
 
-- Open PDF files and display their content in a user-friendly interface.
-- Utilize improved text-to-speech functionality for a more natural reading experience.
+## 🏗️ Architecture
+This project is separated into two decoupled layers:
 
-## Installation
+1. **Frontend (`/frontend`)** 
+   * React + Vite
+   * Tailwind CSS v3
+   * Shadcn UI components
+   * Lucide React Icons
 
-1. Clone the repository:
+2. **Backend (`/backend`)**
+   * Python (FastAPI)
+   * `pdfplumber` (for exact layout text extraction)
+   * `google-genai` (for LLM context analysis)
+   * `edge-tts` (for speech synthesis)
+   * `pydub` (for mixing the audio pipeline)
 
-    ```bash
-    git clone https://github.com/eminemahjoub/pdf-voice-reader.git
-    ```
+## 🚀 Quick Start
 
-2. Navigate to the project directory:
+### 1. Backend Setup
+Navigate to the backend directory and install the requirements:
+```bash
+cd backend
+pip install -r requirements.txt
+```
 
-    ```bash
-    cd pdf-voice-reader
-    ```
+**Set up your AI Key:**
+1. Rename `backend/.env.example` to `.env`
+2. Insert your free Gemini API key:
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+```
 
-3. Install the required dependencies:
+Start the FastAPI server:
+```bash
+python main.py
+```
 
-    ```bash
-    pip install -r requirements.txt
-    ```
+### 2. Frontend Setup
+Open a new terminal, navigate to the frontend, and install the NPM packages:
+```bash
+cd frontend
+npm install
+```
 
-## Usage
+Start the Vite development server:
+```bash
+npm run dev
+```
 
-1. Run the PDF reader script:
-
-    ```bash
-    python pdf_reader.py
-    ```
-
-2. Use the "File" menu to open a PDF file and explore the content.
-
-3. Optionally, leverage the enhanced "Read Aloud" feature for a more natural and engaging experience.
-
-## Contributing
-
-We welcome contributions to enhance and improve PDF Reader. To contribute:
-
-1. Fork the repository.
-2. Create a new branch for your feature or bug fix.
-3. Make your changes and submit a pull request.
-
-## Release Notes
-
-### Version 2.0.0
-
-#### Features and Enhancements
-
-1. **Improved Text-to-Speech Functionality:**
-   - Upgraded text-to-speech functionality using the `pyttsx3` library for more natural and enhanced reading capabilities.
-
-2. **Enhanced User Interface:**
-   - Improved the user interface with Tkinter, providing a more intuitive and user-friendly experience.
-
-3. **Bug Fixes:**
-   - Resolved issues related to file handling and PDF loading for a smoother user experience.
-
-4. **Contributions Welcome:**
-   - Opened the project for contributions. Developers are encouraged to fork the repository, create feature branches, and submit pull requests.
-
-### Known Issues
-
-Check the [Issues](https://github.com/eminemahjoub/pdf-voice-reader/issues) section for any known issues or to report new ones.
-
-## License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
-We hope you enjoy the enhanced features and improvements in this release! If you encounter any issues or have suggestions, feel free to open an issue on GitHub. Your feedback is greatly appreciated!
+### 3. Generate!
+Open your browser to `http://localhost:5173/`, drag and drop your PDF, and watch the AI instantly convert your document into an ambient audiobook.
