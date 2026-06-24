@@ -1,0 +1,19 @@
+# Ignore temp and output directories in backend
+backend/temp/
+backend/output/
+backend/__pycache__/
+backend/.env
+
+# Ignore node modules and build output in frontend
+frontend/node_modules/
+frontend/dist/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+env/
+.venv/
+
+# Ignore artifacts
+.gemini/
